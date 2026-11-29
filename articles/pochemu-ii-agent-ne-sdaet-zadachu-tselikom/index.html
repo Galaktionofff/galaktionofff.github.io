@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Почему ИИ-агент пишет рабочий код, но не сдаёт задачу целиком?</title>
+  <meta name="description" content="Успешный тест подтверждает конкретное поведение, а сдача задачи требует, чтобы сошлись все проверки.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Почему ИИ-агент пишет рабочий код, но не сдаёт задачу целиком?">
+  <meta property="og:description" content="Успешный тест подтверждает конкретное поведение, а сдача задачи требует, чтобы сошлись все проверки.">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/pochemu-ii-agent-ne-sdaet-zadachu-tselikom/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/pochemu-ii-agent-ne-sdaet-zadachu-tselikom/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/pochemu-ii-agent-ne-sdaet-zadachu-tselikom/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Почему ИИ-агент пишет рабочий код, но не сдаёт задачу целиком?</h1>
+      <div class="meta">29 ноября 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<p>Почти 79% проверок новой функциональности прошли, а число полностью сданных задач осталось прежним: восемь из 101. Так вышло, когда GPT-6 Astra в тесте SWE-CoWork сразу выдали полное ТЗ. Агенту больше не нужно было выуживать требования у коллег, но на приёмке это помогло лишь отдельным частям работы.</p>
+<figure><img src="/images/pochemu-ii-agent-ne-sdaet-zadachu-tselikom/img1.png" alt="Знак SWE-CoWork между прошедшими проверками отдельных изменений и незакрытой задачей на приёмке" loading="lazy"><figcaption><em>Успешный тест подтверждает конкретное поведение, а сдача задачи требует, чтобы сошлись все проверки.</em></figcaption></figure>
+<p><em>Успешный тест подтверждает конкретное поведение, а сдача задачи требует, чтобы сошлись все проверки.</em></p>
+<h2>Вместо готового ТЗ — короткая передача дел</h2>
+<p>В <a href="https://arxiv.org/html/2611.20218v1">препринте SWE-CoWork</a> команда TokenWave AI взяла 101 реальный репозиторий и для каждого смоделировала рабочую среду с 26 виртуальными коллегами. Агенту давали короткое описание задачи. Дальше он сам читал карточки, переписку и историю изменений, выяснял у ответственных, чего в документах нет, а потом сдавал код и отчёт. Репозитории настоящие, коллеги и рабочие ситуации — смоделированные. Это не замер продуктивности живой команды.</p>
+<p>Приёмка разделена на два вида тестов: одни проверяют, появилось ли новое поведение, другие — сохранилось ли старое. Полностью сданной считается только задача, где в одном прогоне прошли все проверки обеих групп. GPT-6 Astra прошла 62,91% проверок нового поведения и сдала 7,92% задач. Claude Opus 5.5 прошла чуть больше проверок нового поведения — 63,84%, но целиком сдала меньше задач — 6,93%. Здесь проценты относятся к разным вещам: отдельным тестам и целым заданиям. Вычитать одно из другого бессмысленно.</p>
+<p>Мне в этом тесте нравится именно правило приёмки. В рабочем проекте заказчику всё равно, сколько проверок прошло, если после твоей правки часть клиентов больше не может выгрузить отчёт. А вот для разработчика эти проценты полезны: они показывают частичный прогресс, который оценка «сдано / не сдано» скрывает.</p>
+<h2>Полное ТЗ помогло коду, но не изменило итог</h2>
+<p>Авторы повторили тест для GPT-6 Astra и Seed Evolving: те же задания, репозитории, проверки и бюджет на выполнение, но все требования известны с самого начала. У Astra доля пройденных тестов нового поведения выросла с 62,91% до 78,84%. У Seed Evolving — с 39,09% до 55,76%. А доли полностью сданных задач остались теми же: 7,92% и 0,99% соответственно. Это результат двух конкретных конфигураций в этом тесте, а не прогноз для любого агента и проекта.</p>
+<figure><img src="/images/pochemu-ii-agent-ne-sdaet-zadachu-tselikom/img2.png" alt="GPT-6 Astra: проверки нового поведения выросли с 62,91% до 78,84%, полная сдача осталась на уровне 8 из 101 задачи" loading="lazy"><figcaption><em>С полным ТЗ Astra прошла больше тестов нового поведения, но число целиком сданных задач не выросло.</em></figcaption></figure>
+<p><em>С полным ТЗ Astra прошла больше тестов нового поведения, но число целиком сданных задач не выросло.</em></p>
+<p>У Claude авторы отдельно проследили, что происходило после первого вопроса коллеге. Из 450 разговоров, где ответ отложили, в 153 агент за ним не вернулся. И наоборот: в задании по carapace-bin он получил все 25 требований, которыми располагали коллеги, но провалил 22 из 35 проверок нового поведения. Это разные сбои. В одном случае требование так и не узнали, в другом знали, но не довели до работающего кода.</p>
+<h2>Что я бы поменял в постановке задачи</h2>
+<p>Я бы завёл у каждой правки короткую таблицу: требование, кто подтвердил, чем проверяем, что показал прогон. Если ответ от коллеги ещё не пришёл, в карточке остаётся открытый вопрос с ответственным, а не молчаливое допущение. И я бы не поручал агенту единолично решать, что задачу можно закрыть: итоговый статус должен опираться на тесты, которые команда проверяет независимо от его отчёта.</p>
+<p>Допустим, ты добавляешь колонку в выгрузку заказов. Для нового поведения проверь, что колонка появляется и что пустое значение не ломает файл. Для старого — что действующая интеграция всё ещё читает выгрузку, а фильтр по периоду возвращает те же заказы. Отправленный файл результатом не считается: если агент показал только новую колонку, старую интеграцию ещё никто не проверил. Такую матрицу можно вести хоть в карточке трекера: отдельный сервис здесь ничего сам по себе не исправит.</p>
+<p>Что у тебя чаще всего выпадает между «агент написал код» и «можно выпускать»? Если завёл проверку, которая уже поймала такой косяк, расскажи в комментариях, что именно она проверяет.</p>
+    </article>
+  </div>
+</body>
+</html>
