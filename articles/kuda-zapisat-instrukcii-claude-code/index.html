@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Куда записать инструкции Claude Code, чтобы не повторять их в чате?</title>
+  <meta name="description" content="Правило проекта нужно до первой правки, а проверку релиза можно вызвать отдельно.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Куда записать инструкции Claude Code, чтобы не повторять их в чате?">
+  <meta property="og:description" content="Правило проекта нужно до первой правки, а проверку релиза можно вызвать отдельно.">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/kuda-zapisat-instrukcii-claude-code/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/kuda-zapisat-instrukcii-claude-code/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/kuda-zapisat-instrukcii-claude-code/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Куда записать инструкции Claude Code, чтобы не повторять их в чате?</h1>
+      <div class="meta">4 декабря 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<p>Ты просишь поправить подпись на кнопке, а агент вдруг предлагает готовить релиз. Возможно, он просто прочитал чек-лист релиза там же, где лежат правила на каждый день. В Claude Code эти инструкции можно развести: один файл читается при старте сессии, другой открывается по отдельной команде.</p>
+<figure><img src="/images/kuda-zapisat-instrukcii-claude-code/img1.png" alt="У Claude Code две отдельные папки: постоянно открытые правила проекта и закрытая папка с процедурой проверки релиза" loading="lazy"><figcaption><em>Правило проекта нужно до первой правки, а проверку релиза можно вызвать отдельно.</em></figcaption></figure>
+<p><em>Правило проекта нужно до первой правки, а проверку релиза можно вызвать отдельно.</em></p>
+<h2>Что оставить на виду у агента</h2>
+<p>В <a href="https://www.youtube.com/watch?v=TpzmaZ7X62Y">демонстрации Крипто Перчика</a> навыки Claude Code описаны как файлы с инструкциями для конкретных задач. Мне здесь интереснее не список готовых навыков, а простая возможность убрать из общего файла всё, что надо выполнять только время от времени.</p>
+<p>Начнём с основания. В корне проекта заведи <code>CLAUDE.md</code> и запиши туда то, без чего агент будет делать одну и ту же ошибку в разных задачах. Для небольшого магазина я бы начал с двух строк: «Тексты интерфейса лежат в <code>src/i18n/ru.json</code>» и «После изменения кода запусти <code>npm test</code>». Названия путей и команд бери из своего репозитория, а не из примера. Файл в репозитории можно проверить на ревью и передать коллеге вместе с кодом.</p>
+<p>В <a href="https://code.claude.com/docs/en/memory">документации Anthropic об инструкциях проекта</a> есть полезное уточнение: <code>CLAUDE.md</code> — контекст для модели, а не принудительное ограничение. Фраза «не публикуй» не отбирает права публикации. Если операция не должна быть доступна агенту, не выдавай ему такие права; запрет в тексте оставь как пояснение, а не как защиту.</p>
+<h2>Что вынести в отдельную команду</h2>
+<p>Представь, что перед выпуском магазина ты каждый раз просишь одно и то же: перечислить изменённые файлы, проверить, есть ли правки переводов, и отметить, какие проверки ещё не запускались. Это три шага одной процедуры. Они нужны при подготовке выпуска, но мешают, когда ты просто разбираешь баг с подписью на кнопке.</p>
+<p>Создай в репозитории <code>.claude/skills/preflight/SKILL.md</code>. В начале файла добавь блок между двумя строками <code>---</code>: на отдельных строках <code>name: preflight</code>, <code>description: Проверка готовности релиза</code> и <code>disable-model-invocation: true</code>. Ниже опиши три шага и форму результата: «Что изменилось / Что проверили / Что осталось». Уточни, что навык должен лишь составить отчёт, ничего не менять и не публиковать.</p>
+<p>Последняя настройка нужна, чтобы модель не запускала этот навык сама. Когда потребуется отчёт, набери <code>/preflight</code>. По <a href="https://code.claude.com/docs/en/skills">справке о навыках Claude Code</a>, полная инструкция в таком случае подгружается при вызове, а имя команды берётся из имени папки. При этом ручной запуск навыка — не запрет выполнить похожие действия каким-то другим способом.</p>
+<figure><img src="/images/kuda-zapisat-instrukcii-claude-code/img2.png" alt="Два модуля: правила загружаются при старте, а проверка релиза открывается по команде /preflight" loading="lazy"><figcaption><em>Правила нужны в каждой сессии, а три шага проверки открываются по команде /preflight.</em></figcaption></figure>
+<p><em>Правила нужны в каждой сессии, а три шага проверки открываются по команде /preflight.</em></p>
+<h2>Как проверить, что ты разложил всё по местам</h2>
+<p>Открой новую сессию из корня проекта и попроси агента найти, где меняется подпись кнопки, пока без правок. Попроси указать файл и сверь ответ с репозиторием. Если нужно понять, подхватилась ли инструкция вообще, команда <code>/context all</code> покажет список загруженных файлов в разделе Memory files. Наличие файла в списке ещё не значит, что агент ему последовал.</p>
+<p>Затем вызови <code>/preflight</code> на учебной ветке с одной уже сделанной правкой перевода. Сверь список файлов со своим <code>git diff</code>, а отчёт — с тем, что реально запускалось. Если проверок не было, в отчёте так и должно стоять: «не запускались». Я бы начал именно с этого простого прогона, прежде чем переносить в навыки полстраницы правил команды.</p>
+<p>Какую инструкцию ты чаще всего вставляешь в новый чат: постоянное правило проекта или процедуру, которая нужна раз в неделю?</p>
+    </article>
+  </div>
+</body>
+</html>
