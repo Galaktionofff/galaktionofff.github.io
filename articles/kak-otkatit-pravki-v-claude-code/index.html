@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Как откатить неудачные правки Claude Code и не потерять свои?</title>
+  <meta name="description" content="Возврат к прежней версии файла может забрать и то, что ты дописал после агента.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Как откатить неудачные правки Claude Code и не потерять свои?">
+  <meta property="og:description" content="Возврат к прежней версии файла может забрать и то, что ты дописал после агента.">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/kak-otkatit-pravki-v-claude-code/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/kak-otkatit-pravki-v-claude-code/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/kak-otkatit-pravki-v-claude-code/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Как откатить неудачные правки Claude Code и не потерять свои?</h1>
+      <div class="meta">7 декабря 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<p>Попросил агента поменять подпись на кнопке, а он заодно переделал форму. Пока разбирался, ты сам поправил подсказку в том же файле. Если вернуть файл к состоянию до запроса, подсказка тоже может исчезнуть: Claude Code восстанавливает сохранённую версию файла, а не вычитает из него только свои строки.</p>
+<figure><img src="/images/kak-otkatit-pravki-v-claude-code/img1.png" alt="Поворот назад возвращает редактор к прежнему состоянию файла" loading="lazy"><figcaption><em>Возврат к прежней версии файла может забрать и то, что ты дописал после агента.</em></figcaption></figure>
+<p><em>Возврат к прежней версии файла может забрать и то, что ты дописал после агента.</em></p>
+<h2>Сначала реши, что именно возвращать</h2>
+<p>В <a href="https://www.youtube.com/watch?v=hdFfDdPXRVk">подборке приёмов Нейта Херка</a> есть совет использовать <code>/rewind</code>, когда агент застрял в неудачной попытке. Меня зацепило, что одна команда здесь решает две разные проблемы: можно выкинуть из разговора ошибочный ход мысли, а можно вернуть на диске старую версию кода. Одно не требует другого.</p>
+<p>В терминальном Claude Code введи <code>/rewind</code>. Меню покажет твои запросы; выбирай тот, перед которым код ещё был в нужном состоянии. Агент создаёт точку восстановления на каждый запрос, начинающий новый ход. Дальше у тебя три варианта:</p>
+<ul>
+<li><strong>Restore conversation</strong> — вернёт разговор к выбранному запросу, но оставит файлы как есть. Я бы выбрал это, если агент написал годную правку, а потом увяз в обсуждении ненужного рефакторинга. Перед выходом отправь новый запрос: без этого отброшенные сообщения могут вернуться при возобновлении сессии.</li>
+<li><strong>Restore code</strong> — вернёт отслеживаемые файлы, но оставит разговор. Удобно, если в переписке уже выяснили причину сбоя и не хочется терять это объяснение.</li>
+<li><strong>Restore code and conversation</strong> — вернёт и файлы, и разговор. Подходит, когда весь заход оказался лишним и полезных изменений после выбранной точки нет.</li>
+</ul>
+<figure><img src="/images/kak-otkatit-pravki-v-claude-code/img2.png" alt="Три режима отката, отдельно изменения в файлах и отдельно сообщения чата" loading="lazy"><figcaption><em>Разговор можно вернуть назад, не трогая код, а код — не стирая разговор.</em></figcaption></figure>
+<p><em>Разговор можно вернуть назад, не трогая код, а код — не стирая разговор.</em></p>
+<h2>Почему один файл откатился, а соседний нет</h2>
+<p>Тут легко промахнуться. По <a href="https://code.claude.com/docs/en/checkpointing">документации Anthropic</a> точки восстановления отслеживают файлы, которые Claude правил своими инструментами редактирования. Если он трогал <code>form.html</code> редактором, а затем поменял его через терминал, последняя правка тоже может исчезнуть при откате. Но если <code>labels.txt</code> менялся только через терминал и Claude не редактировал его своими инструментами в этой сессии, <code>/rewind</code> этот файл не вернёт. Определяющим оказывается не последний способ записи, а то, попал ли файл под отслеживание.</p>
+<p>Я бы проверил это не на проекте с дедлайном, а в отдельном учебном репозитории. Закоммить два простых файла. В одном запросе попроси Claude изменить первый встроенным редактором, а второй — только командой в терминале. Проверь по журналу вызовов, что он не перепутал способы. Затем допиши в первый файл короткую строку вручную, сохрани её копию вне папки и выбери <strong>Restore code</strong> для этого запроса. Сравни оба файла с коммитом. По описанным правилам первый вернётся к исходному виду: исчезнет и правка агента, и твоя строка. Во втором изменение должно остаться.</p>
+<h2>Что проверить перед откатом в рабочем проекте</h2>
+<p>Посмотри <code>git status --short</code>, чтобы увидеть в том числе новые, ещё не отслеживаемые файлы, и <code>git diff HEAD</code>, чтобы сверить изменения отслеживаемых файлов с последним коммитом. Если свои строки и правки агента уже перемешаны, я сначала сохраняю копию нужных файлов вне рабочей папки. Потом можно точечно вернуть свои строки из копии. Надеяться, что меню само отделит их от агентских, — плохой план.</p>
+<p>И ещё: если агент успел создать карточку в трекере, возврат к старой версии кода её не удалит. Действия за пределами файлов надо проверять в том сервисе, где они произошли. Сам <code>/rewind</code> я оставил бы для быстрых поправок внутри сессии, а рабочие состояния, к которым нужно вернуться через неделю, сохранял бы в Git.</p>
+<p>Если агент и человек правят один файл, в какой момент ты фиксируешь свою версию: перед каждым новым заходом агента или только когда работа уже принята? Напиши в комментариях.</p>
+    </article>
+  </div>
+</body>
+</html>
