@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Как настроить утреннюю сводку из почты и календаря в Gemini?</title>
+  <meta name="description" content="Почта напоминает, что ты обещал, а календарь показывает, сколько времени на это осталось.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Как настроить утреннюю сводку из почты и календаря в Gemini?">
+  <meta property="og:description" content="Почта напоминает, что ты обещал, а календарь показывает, сколько времени на это осталось.">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/kak-nastroit-utrennyuyu-svodku-v-gemini/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/kak-nastroit-utrennyuyu-svodku-v-gemini/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/kak-nastroit-utrennyuyu-svodku-v-gemini/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Как настроить утреннюю сводку из почты и календаря в Gemini?</h1>
+      <div class="meta">8 декабря 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<p>Письмо с темой «Созвон в четверг» может оказаться важнее трёх новых писем с пометкой «Срочно»: в нём ты обещал прислать смету, а срок уже сегодня. Поэтому я бы начал с простой сводки: пусть Gemini найдёт такие обещания и сопоставит их со встречами дня, не перенося встречи и не отправляя письма за тебя.</p>
+<figure><img src="/images/kak-nastroit-utrennyuyu-svodku-v-gemini/img1.png" alt="Утренний план собирается из цепочки писем и событий календаря" loading="lazy"><figcaption><em>Почта напоминает, что ты обещал, а календарь показывает, сколько времени на это осталось.</em></figcaption></figure>
+<p><em>Почта напоминает, что ты обещал, а календарь показывает, сколько времени на это осталось.</em></p>
+<h2>Сначала проверь, что Gemini считает долгом</h2>
+<p>В <a href="https://www.youtube.com/watch?v=0kfGcunq5J0">демонстрации «Нейропросвещения»</a> автор сначала ищет в Gmail, кто ждёт от него ответа, а потом просит разложить найденное по задачам и календарю. Я бы на первом прогоне остановился на списке. Иначе простое «давай обсудим» из письма рискует стать делом со сроком, которого никто не назначал.</p>
+<p>Подключи Google Workspace в настройках Gemini, если он доступен твоему аккаунту. В новом диалоге попроси: «Посмотри входящие и отправленные письма за последние 7 дней и встречи на сегодня. Выпиши до 3 открытых обязательств: кому и что я обещал, какой срок указан, на какое письмо ты опираешься. Проверь последние ответы в цепочке. Если срока нет, не придумывай его. Отдельно покажи встречи по времени. Ничего не создавай и не отправляй».</p>
+<p>Открой письма из сводки и проверь хотя бы одно дело с явной датой и одно без даты. Если Gemini вернул уже закрытую просьбу, уточни в инструкции, какой ответ считать закрытием. Если почта или календарь не прочитались, пусть сводка прямо об этом говорит: пустая выдача не означает, что весь день свободен.</p>
+<h2>Навык хранит инструкцию, расписание запускает её</h2>
+<p>Идея такая: удачный запрос сохрани как навык «Утренняя сводка», чтобы не набивать правила заново. По <a href="https://support.google.com/gemini/answer/17094296">справке о навыках Gemini</a>, навыки можно создать в «Настроить» → «Навыки» или прямо из диалога. Сохранённый навык сам по себе ничего не запускает каждое утро.</p>
+<figure><img src="/images/kak-nastroit-utrennyuyu-svodku-v-gemini/img2.png" alt="Сохранённая инструкция и часы запуска — две отдельные части сводки" loading="lazy"><figcaption><em>Навык определяет, что попадёт в сводку, а расписание — когда Gemini за неё возьмётся.</em></figcaption></figure>
+<p><em>Навык определяет, что попадёт в сводку, а расписание — когда Gemini за неё возьмётся.</em></p>
+<h2>Поставь на расписание только то, что уже проверил</h2>
+<p>Если под полем ввода есть режим «Задача», выбери его, введи <code>/</code> и укажи навык из списка. Задай периодичность, например по будням в 07:00, и проверь, что созданная запись появилась среди активных на странице расписаний. В её меню есть «Запустить сейчас»: по этому прогону можно сверить результат с подлинными письмами и календарём, не дожидаясь утра.</p>
+<p>В <a href="https://support.google.com/gemini/answer/17094710">справке Google о расписаниях задач</a> есть три оговорки. Режим требует личного аккаунта, включённой истории и доступен не во всех регионах. Точное время можно задать на Google AI Pro или Ultra; без подписки и на Plus доступен общий интервал, например дневной, и не чаще одного запуска в день. Даже заданные 07:00 не гарантируют запуск минута в минуту. Часовой пояс берётся при создании расписания, так что после переезда его стоит проверить.</p>
+<p>Если кнопки «Задача» нет, проверь, какой аккаунт открыт. У действий по расписанию в обычном чате отдельные правила: Google описывает их и для некоторых рабочих аккаунтов, но это не означает, что там доступен сценарий с выбором навыка. Пока разбираешься, тот же запрос можно прогнать вручную, если подключённые приложения доступны.</p>
+<p>Я бы оставил сводку в режиме чтения хотя бы на первые несколько запусков. Если она помогает вспомнить забытое обещание, отлично. А если каждое утро приходится вычёркивать закрытые письма, проще поставить расписание на паузу и поправить правило отбора. Какие письма ты бы запретил добавлять в такую сводку, даже если в них есть срок?</p>
+    </article>
+  </div>
+</body>
+</html>
