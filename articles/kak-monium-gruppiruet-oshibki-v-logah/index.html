@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Как Monium помогает найти самую частую ошибку в логах?</title>
+  <meta name="description" content="Номер запроса меняется от строки к строке, а сама ошибка может оставаться той же.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Как Monium помогает найти самую частую ошибку в логах?">
+  <meta property="og:description" content="Номер запроса меняется от строки к строке, а сама ошибка может оставаться той же.">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/kak-monium-gruppiruet-oshibki-v-logah/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/kak-monium-gruppiruet-oshibki-v-logah/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/kak-monium-gruppiruet-oshibki-v-logah/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Как Monium помогает найти самую частую ошибку в логах?</h1>
+      <div class="meta">9 декабря 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<h1>Как Monium помогает найти самую частую ошибку в логах?</h1>
+<p>Открыл журнал сбоев, отсортировал сообщения по частоте — и напротив каждой строки стоит единица. Не потому, что ошибки разные: один и тот же тайм-аут каждый раз приходит с новым номером запроса. Инженеры Яндекса рассказали, как в Monium собирают такие записи в группы. Нейросети там поручили не искать сбои, а давать имена полям, которые нашёл обычный алгоритм.</p>
+<figure><img src="/images/kak-monium-gruppiruet-oshibki-v-logah/img1.png" alt="Разные записи о сбоях собираются в общую группу по повторяющемуся фрагменту" loading="lazy"><figcaption><em>Номер запроса меняется от строки к строке, а сама ошибка может оставаться той же.</em></figcaption></figure>
+<p><em>Номер запроса меняется от строки к строке, а сама ошибка может оставаться той же.</em></p>
+<h2>Сначала посчитать повторы, потом назвать поля</h2>
+<p>Представь два сообщения: «Заказ 471: оплата не ответила за 3000 мс» и «Заказ 913: оплата не ответила за 3200 мс». Если считать по полному тексту, это две разные ошибки. Если отделить постоянную часть от номера заказа и длительности, видно, что сервис оплаты дважды не ответил вовремя. Почему это случилось, строки ещё не говорят.</p>
+<p>В <a href="https://habr.com/ru/companies/yandex/articles/1114080/">инженерном разборе Яндекса</a> эту работу делает Drain. Он сначала сужает поиск по простым признакам вроде длины сообщения в словах, потом сравнивает запись с подходящими шаблонами. Когда похожие строки сходятся в одну группу, на месте различий появляются пропуски. И вот эти пропуски сам алгоритм объяснить не может: число может означать номер заказа, длительность или что-то ещё.</p>
+<p>Модель получает шаблон и примеры извлечённых значений. Её задача — предложить имена вроде <code>order_id</code> и <code>timeout_ms</code>. Если модель не успевает ответить, в описанной реализации остаются шаблон и правило разбора, а поля получают позиционные имена. Мне это разделение нравится: чтобы увидеть частоту ошибки, не надо ждать, пока нейросеть придумает, как назвать число.</p>
+<h2>Что именно попало в счётчик</h2>
+<p>Сервис рекомендаций в описанной реализации берёт последние 10 000 строк, подходящих под заданный фильтр. Шаблоны сортируются по доле совпавших записей; на именование отправляют до пяти подходящих групп. Это не число ошибок за сутки и не рейтинг по всему приложению: поменяешь фильтр — поменяется и выборка.</p>
+<p>На раннем прототипе авторы взяли около 25 000 строк одного сервиса. Самый частый шаблон собрал примерно 65% записей. Из этого легко сделать неверный вывод: будто алгоритм находит 65% всех сбоев или столько же места экономит на хранении. Цифра говорит только о доле строк в одной группе на той выборке. Редкую ошибку, из-за которой не проходит платёж, я бы по такому рейтингу не списывал со счетов.</p>
+<figure><img src="/images/kak-monium-gruppiruet-oshibki-v-logah/img2.png" alt="Самый частый шаблон занял примерно 65% выборки прототипа из около 25 000 строк одного сервиса" loading="lazy"><figcaption><em>Примерно 65% строк в выборке прототипа совпали с одним шаблоном, но это не замер точности алгоритма.</em></figcaption></figure>
+<p><em>Примерно 65% строк в выборке прототипа совпали с одним шаблоном, но это не замер точности алгоритма.</em></p>
+<h2>Как проверить правило на новых записях</h2>
+<p>Группировка уже записанных сообщений и настройка разбора новых — два разных шага. Monium в описанном кейсе предлагает шаблон и заготовку конфигурации для Unified Agent, который собирает логи. Из существующих записей новые поля от этого сами собой не появятся. На момент публикации разбора команда Яндекса отдельно сообщала, что работает над доступностью именно этой функции для пользователей Yandex Cloud.</p>
+<p>Я бы проверил правило на обезличенной порции строк, которых не было в исходной выборке. Взял бы обычный тайм-аут, сообщение с лишним словом и ошибку другого типа. У первых двух сверил бы, в какое поле попало время и можно ли сравнить его как число. У третьей проверил бы, что исходный текст сохранился и запись не стала похожа на тайм-аут только из-за общего слова. В примере Яндекса для несовпавших строк есть запасное правило, сохраняющее текст.</p>
+<p>Если несколько вариантов одной ошибки распались на группы, я бы сравнил исходные сообщения, прежде чем объединять их в дашборде: лишнее слово могло поменять длину строки, а могло изменить смысл. И наоборот, самая большая группа — хорошее место, чтобы начать разбор, но не повод отодвинуть сбой, который случился один раз и задел оплату.</p>
+<p>А у тебя бывало, что самая частая ошибка в журнале отнимала больше внимания, чем самая дорогая?</p>
+    </article>
+  </div>
+</body>
+</html>
