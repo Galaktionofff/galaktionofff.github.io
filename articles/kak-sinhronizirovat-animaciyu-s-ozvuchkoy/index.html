@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Как сделать анимацию с ИИ, чтобы она попадала в озвучку?</title>
+  <meta name="description" content="Карточка и галочка должны появиться на разных репликах, иначе ролик показывает проверку раньше времени.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Как сделать анимацию с ИИ, чтобы она попадала в озвучку?">
+  <meta property="og:description" content="Карточка и галочка должны появиться на разных репликах, иначе ролик показывает проверку раньше времени.">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/kak-sinhronizirovat-animaciyu-s-ozvuchkoy/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/kak-sinhronizirovat-animaciyu-s-ozvuchkoy/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/kak-sinhronizirovat-animaciyu-s-ozvuchkoy/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Как сделать анимацию с ИИ, чтобы она попадала в озвучку?</h1>
+      <div class="meta">10 декабря 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<p>Ты записал фразу «заявка поступила, менеджер её проверил», а в ролике галочка появляется раньше, чем зритель услышал про проверку. Картинка выглядит бодро, смысл съехал. Я бы начал не с просьбы «сделай динамичнее», а с двух меток в готовой записи: когда появляется карточка заявки и когда загорается галочка.</p>
+<figure><img src="/images/kak-sinhronizirovat-animaciyu-s-ozvuchkoy/img1.png" alt="Карточка заявки и отметка проверки привязаны к разным точкам звуковой дорожки" loading="lazy"><figcaption><em>Карточка и галочка должны появиться на разных репликах, иначе ролик показывает проверку раньше времени.</em></figcaption></figure>
+<p><em>Карточка и галочка должны появиться на разных репликах, иначе ролик показывает проверку раньше времени.</em></p>
+<h2>Что дать модели вместо голого сценария</h2>
+<p>В <a href="https://www.youtube.com/watch?v=5ZipC9Qd5Ns&amp;t=409s">сравнении Futurepedia</a> Claude, Gemini и GPT делали анимацию про вулканический остров. Для этого задания автор взял одну озвучку, добавил пословную расшифровку и дал моделям код одного и того же визуального стиля. При этом у одного варианта в финале появился домик под реплику о месте, где хочется жить, а у другого нужного визуального события не оказалось. Общий стиль помогает кадрам выглядеть родственными, но не подсказывает, что именно показать на конкретной фразе.</p>
+<p>Где тут потерянное время? Если ты сначала написал сценарий, а только потом записал голос, длительность пауз ещё неизвестна. Поправишь дикцию, вырежешь вдох — и десять меток придётся выставлять заново. Для пробной сцены я бы сначала утвердил запись, а потом отметил в звуковом редакторе начало слов, под которые меняется картинка. Расшифровку с таймкодами можно взять за основу, но сами точки стоит прослушать: начало всей фразы и начало слова «проверил» могут быть далеко друг от друга.</p>
+<h2>Как описать одну сцену</h2>
+<p>Возьми условные метки: <strong>1,0 с — «заявка»</strong>, <strong>3,0 с — «проверил»</strong>. До первой карточки нет. На первой карточка начинает появляться, на второй появляется галочка; карточка остаётся на месте. Напиши, что должно быть видно между событиями: в нашем случае зритель некоторое время смотрит на заявку без отметки. Иначе модель может решить, что пустое место надо заполнить ещё одной анимацией.</p>
+<p>Пример поручения: «Собери одну сцену в HTML со встроенным SVG. Карточка начинает проявляться на 1,0 секунде и становится непрозрачной через 0,25 секунды. Галочка видна с 3,0 секунды. Вынеси эти времена в параметры, добавь перемотку, не подключай внешних библиотек». <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/animate">SVG-элемент animate</a> умеет менять свойства элемента по времени, например прозрачность карточки. HTML здесь нужен для просмотра и проверки, а не как замена видеофайлу.</p>
+<figure><img src="/images/kak-sinhronizirovat-animaciyu-s-ozvuchkoy/img2.png" alt="Две опорные точки сцены — карточка на 1,0 секунде и галочка на 3,0 секунде" loading="lazy"><figcaption><em>Между появлением карточки и отметкой зритель видит заявку, которую ещё не проверили.</em></figcaption></figure>
+<p><em>Между появлением карточки и отметкой зритель видит заявку, которую ещё не проверили.</em></p>
+<h2>Как поймать рассинхрон до экспорта</h2>
+<p>Я проверил механику на отдельной учебной сцене без звука, не сравнивая модели. В браузере перемотал анимацию на <strong>0,99; 1,25; 2,99 и 3,00 секунды</strong>: до первой метки карточка скрыта, после завершения проявления видна, перед второй галочки ещё нет, на второй она появляется. Затем сдвинул галочку на полсекунды и проверил, что карточка по-прежнему появляется по старому расписанию. Для такой проверки браузер позволяет <a href="https://developer.mozilla.org/en-US/docs/Web/API/SVGSVGElement/setCurrentTime">выставить время именно у SVG</a>, не дожидаясь нужного кадра при воспроизведении.</p>
+<p>Это проверка графики, а не совпадения с голосом: в рабочем ролике открой дорожку вместе со сценой и прослушай обе реплики. Если нужна отдача в MP4, отдельно проверь пробный экспорт уже со звуком в том редакторе или рендерере, которым будешь пользоваться. Предпросмотр в браузере не покажет, не обрезал ли экспорт начало фразы и читается ли карточка на телефоне.</p>
+<p>Я бы запускал этим способом короткие схемы, подписи и демонстрации процессов, которые потом придётся обновлять. Гораздо удобнее попросить сдвинуть одну отметку, чем перегенерировать весь фрагмент ради одной фразы. Какой кусок своего ролика ты первым отдал бы ИИ: появление подписей, схему процесса или что-нибудь сложнее?</p>
+    </article>
+  </div>
+</body>
+</html>
