@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Как обновить приложение на SQLite и не потерять старые заказы?</title>
+  <meta name="description" content="В рабочую базу должно приехать описание правки, а не файл с тестовыми заказами.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Как обновить приложение на SQLite и не потерять старые заказы?">
+  <meta property="og:description" content="В рабочую базу должно приехать описание правки, а не файл с тестовыми заказами.">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/kak-obnovit-sqlite-i-sohranit-zakazy/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/kak-obnovit-sqlite-i-sohranit-zakazy/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/kak-obnovit-sqlite-i-sohranit-zakazy/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Как обновить приложение на SQLite и не потерять старые заказы?</h1>
+      <div class="meta">11 декабря 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<p>Ты попросил ИИ добавить статус заказа. На тестовой странице всё работает, а в рабочей версии при открытии списка — ошибка: в старой базе нет новой колонки. Перенести туда базу с ноутбука — значит заменить заказы тестовыми. Переносить нужно само изменение, и теперь его можно записать отдельной командой.</p>
+<figure><img src="/images/kak-obnovit-sqlite-i-sohranit-zakazy/img1.png" alt="Правка структуры переносится в существующую базу SQLite, а строки заказов остаются на месте" loading="lazy"><figcaption><em>В рабочую базу должно приехать описание правки, а не файл с тестовыми заказами.</em></figcaption></figure>
+<p><em>В рабочую базу должно приехать описание правки, а не файл с тестовыми заказами.</em></p>
+<h2>Что теперь можно записать вместо ручной правки</h2>
+<p>10 декабря вышла <a href="https://github.com/simonw/sqlite-utils/releases/tag/4.3">sqlite-utils 4.3</a> — новая версия утилиты для работы с файлами SQLite. Миграции, то есть сохранённые изменения базы, были в ней и раньше. Новое здесь — возможность записать их прямо из командной строки: флаг <code>--record</code> превращает поддерживаемую команду изменения таблицы в функцию в файле <code>migrations.py</code>. По умолчанию утилита проверяет ожидающие шаги на указанной базе в пробной транзакции, но не сохраняет изменения в ней.</p>
+<p>Такую правку можно положить в Git рядом с кодом и прочитать до запуска. Я бы именно этот файл попросил у агента, если он добавляет экран со статусами. Фраза «базу обновил» ничего не говорит о том, что произойдёт с заказами на другой машине. А по файлу видно, добавилась одна колонка или агент решил заодно перекроить таблицу.</p>
+<h2>Что сработало на двух учебных базах</h2>
+<p>Я взял два файла с одинаковой таблицей <code>orders</code>: в каждом по два заказа с суммами 1200 и 3500. Для опыта хватило версии 4.3 и чистого каталога. В первом файле записал добавление колонки, на втором прогнал проверку и применил сохранённый шаг:</p>
+<pre><code class="language-text">sqlite-utils add-column dev.db orders status text --record
+sqlite-utils migrate staging.db migrations.py --dry-run
+sqlite-utils migrate staging.db migrations.py
+</code></pre>
+<p>После первой команды <code>dev.db</code> не изменился побайтово. После второй <code>staging.db</code> тоже остался прежним. Только третья команда добавила колонку <code>status</code> во второй файл: оба заказа и их суммы сохранились, в новом поле у обоих остался <code>NULL</code>, то есть статус не задан. Я повторил последнюю команду: в журнале базы осталась одна запись о миграции. Утилита пропустила шаг, который уже был отмечен как выполненный.</p>
+<figure><img src="/images/kak-obnovit-sqlite-i-sohranit-zakazy/img2.png" alt="Сравнение двух заказов до и после миграции: суммы 1200 и 3500 сохраняются, справа появляется пустая колонка статуса" loading="lazy"><figcaption><em>После применения суммы остались на месте, но значения нового поля ещё предстоит определить.</em></figcaption></figure>
+<p><em>После применения суммы остались на месте, но значения нового поля ещё предстоит определить.</em></p>
+<h2>Почему я бы не выпускал экран сразу после проверки</h2>
+<p>Добавить колонку и решить, что в ней будет у старых заказов, — разные задачи. Если новый экран прячет всё без статуса, база сохранит обе строки, а пользователь увидит пустой список. Я бы открыл экран на копии со старыми записями, проверил список и карточку заказа, а затем создал новый заказ. Если старым строкам нужны статусы, сначала нужно определить правило: пустое поле не даёт оснований записать все заказы в «новые».</p>
+<p>Есть и граница у самой проверки. По <a href="https://sqlite-utils.datasette.io/en/stable/migrations.html">документации sqlite-utils</a>, <code>--dry-run</code> откатывает изменения внутри проверочной транзакции и пропускает шаги, объявленные нетранзакционными. Если функция пишет отдельный файл или вызывает веб-сервис, такие действия не откатываются. Поэтому перед первым применением я бы прочитал саму функцию, проверил обновление на копии со свежими данными и отдельно убедился, что резервная копия открывается. Уже применённый шаг не дописывай задним числом: базы, где он отмечен выполненным, нового кода не получат. Для следующей правки нужен новый шаг.</p>
+<p>Мне здесь нравится возможность проверить правку отдельно от приложения. Но первым делом после прогона я всё равно открою старый заказ: запись в журнале миграций не расскажет, почему он исчез с экрана. Какую старую запись ты бы оставил в тестовой базе, чтобы агент не смог пройти проверку только на свежих данных?</p>
+    </article>
+  </div>
+</body>
+</html>
