@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Как сократить инструкции Claude Code и не потерять проверку?</title>
+  <meta name="description" content="Проверять полезнее саму выгрузку: правка в коде ещё не показывает, что получит менеджер.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Как сократить инструкции Claude Code и не потерять проверку?">
+  <meta property="og:description" content="Проверять полезнее саму выгрузку: правка в коде ещё не показывает, что получит менеджер.">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/kak-sokratit-instrukcii-claude-code/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/kak-sokratit-instrukcii-claude-code/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/kak-sokratit-instrukcii-claude-code/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Как сократить инструкции Claude Code и не потерять проверку?</h1>
+      <div class="meta">11 декабря 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<p>Ты просишь Claude Code починить выгрузку заказов. Он дважды перечитывает правку и пишет «проверил», но так и не скачивает CSV, который получит менеджер. В <code>CLAUDE.md</code> при этом может быть целый абзац про внимательность. Я бы выкинул этот абзац, а выгрузку с конкретным заказом сделал условием приёмки.</p>
+<figure><img src="/images/kak-sokratit-instrukcii-claude-code/img1.png" alt="Повторное перечитывание кода уступает проверке выгруженного файла" loading="lazy"><figcaption><em>Проверять полезнее саму выгрузку: правка в коде ещё не показывает, что получит менеджер.</em></figcaption></figure>
+<p><em>Проверять полезнее саму выгрузку: правка в коде ещё не показывает, что получит менеджер.</em></p>
+<h2>Сначала найди, за что ты платишь дважды</h2>
+<p>В <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo">разборе Нейта Херка</a> мне понравился сам повод открыть старые инструкции: правило, которое когда-то спасало задачу, может потом гонять агента по кругу. Но убирать его стоит не за возраст. Сначала посмотри, какое действие оно вызывает и что это действие вообще способно поймать.</p>
+<p>У <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic есть показательный эксперимент</a>: на учебных задачах службы поддержки Opus 5.5 заставили заново искать тот же заказ после возврата денег или передачи заявки дальше. Средняя стоимость выросла с 1,59 до 1,95 цента за заявку — примерно на 23% по 44 заявкам, без улучшения результата. Это цена конкретного повторного поиска в том тесте, не прогноз экономии на твоём проекте. Если второй запрос проверяет, дошёл ли возврат до платёжной системы, он отвечает уже на другой вопрос и удалять его по этой цифре нельзя.</p>
+<h2>Что вычеркнуть, а что оставить</h2>
+<p>В чём логика: у правила «перечитай каждую правку дважды» нет чёткого признака ошибки, а у теста на выгрузку он есть. Вместо общего напоминания я бы записал в задаче: «В выгрузке отфильтрованных заказов оставь исходные колонки и их порядок. Заказ с пустым телефоном должен остаться в файле с пустой ячейкой. Заказы вне фильтра не должны попасть в файл». Дальше укажи команду существующего теста или попроси добавить тест на этот набор данных. Проси показать результат запуска, а не написать «всё проверил».</p>
+<figure><img src="/images/kak-sokratit-instrukcii-claude-code/img2.png" alt="Повторный поиск заказа поднимает среднюю стоимость заявки с 1,59 до 1,95 цента в эксперименте Anthropic" loading="lazy"><figcaption><em>В учебном тесте Anthropic повторный поиск заказа увеличил среднюю стоимость заявки, но не улучшил результат.</em></figcaption></figure>
+<p><em>В учебном тесте Anthropic повторный поиск заказа увеличил среднюю стоимость заявки, но не улучшил результат.</em></p>
+<p>Оставь в <code>CLAUDE.md</code> то, чего агент не узнает из кода с первого взгляда: например, что старую последовательность колонок нельзя менять, потому что файл забирает импортёр клиента. А если без зелёного теста правка вообще не должна попасть в основную ветку, сделай тест обязательным в CI — системе, которая проверяет изменения перед слиянием. <a href="https://code.claude.com/docs/en/best-practices">Справка Claude Code</a> проводит ту же границу: инструкция в файле подсказывает модели действие, а защищённая ветка с обязательной проверкой не даёт принять изменение в обход этого условия обычным путём.</p>
+<h2>Как проверить, что сокращение не навредило</h2>
+<p>Не чисти весь файл за один заход. Возьми одну правку, сохрани старую версию инструкции и сделай два прогона из одной версии проекта, в отдельных рабочих копиях и свежих сессиях. Модель, настройки и запрос оставь одинаковыми. Между прогонами меняй только одно правило — например, убери требование перепроверять каждый шаг. Условие приёмки и права агента должны остаться прежними.</p>
+<p>Прогони один и тот же тест сам или в CI. Для выгрузки я бы взял три контрольные строки: обычный заказ, заказ без телефона и заказ за пределами фильтра. Сверь состав строк и порядок колонок в скачанном файле. Затем посмотри, сколько раз агент повторял одно и то же действие, сколько времени заняла работа и, если у тебя есть метрика расхода, сколько стоил прогон. Одной пары мало: повтори сравнение на другой похожей задаче, прежде чем менять правила для всего проекта.</p>
+<p>Если короткая версия выдаёт тот же CSV и перестаёт читать один файл по кругу, я бы оставил её. Если исчезла единственная проверка того, что менеджер реально скачивает, вернул бы именно эту проверку, а не строку про особую внимательность.</p>
+<p>Какая строка в твоих инструкциях агенту ловит реальную ошибку, а какая давно осталась там на всякий случай?</p>
+    </article>
+  </div>
+</body>
+</html>
