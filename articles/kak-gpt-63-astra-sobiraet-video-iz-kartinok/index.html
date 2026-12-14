@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Как GPT-6.3 Astra делает видео из неподвижных картинок?</title>
+  <meta name="description" content="Рисунок задал внешний вид персонажа, а движение в ролике посчитала программа.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Как GPT-6.3 Astra делает видео из неподвижных картинок?">
+  <meta property="og:description" content="Рисунок задал внешний вид персонажа, а движение в ролике посчитала программа.">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/kak-gpt-63-astra-sobiraet-video-iz-kartinok/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/kak-gpt-63-astra-sobiraet-video-iz-kartinok/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/kak-gpt-63-astra-sobiraet-video-iz-kartinok/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Как GPT-6.3 Astra делает видео из неподвижных картинок?</h1>
+      <div class="meta">14 декабря 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<p>Саймон Уиллисон попросил ChatGPT сделать нарочито дурацкий ролик. Получил 30 секунд анимации, а потом вытребовал у модели исходники. В архиве обнаружились шесть сгенерированных картинок, программа на C++ и отдельная звуковая дорожка. Если ты хочешь сделать ролик, который можно поправить после первого показа, исходники тут интереснее самого видео.</p>
+<figure><img src="/images/kak-gpt-63-astra-sobiraet-video-iz-kartinok/img1.png" alt="Плоские рисунки персонажа превращаются в последовательность кадров" loading="lazy"><figcaption><em>Рисунок задал внешний вид персонажа, а движение в ролике посчитала программа.</em></figcaption></figure>
+<p><em>Рисунок задал внешний вид персонажа, а движение в ролике посчитала программа.</em></p>
+<h2>Что именно сделала модель</h2>
+<p>11 декабря <a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI представила GPT-6.3 Astra</a> и начала постепенно открывать доступ в ChatGPT и Codex, в том числе на личных тарифах Plus и Pro. Из новинок компания выделила прямой анализ звука и движения в загруженной записи. Но умение посмотреть ролик и умение его собрать — разные вещи. Уиллисон получил свой клип в режиме Work в приложении ChatGPT для iOS, с Astra Ultra. Способ сборки виден в <a href="https://github.com/simonw/zero-likes">опубликованном архиве Zero Likes</a>, а не только в объяснении модели.</p>
+<p>Инструмент генерации картинок нарисовал шесть исходников, по три панели на каждом. Программа вырезала нужные части и двигала их: например, ноги пеликана деформировались так, чтобы казалось, что он крутит педали. Слёзы считались отдельно, а вращающиеся монеты рисовались кодом. В экспорте из этого получилось 900 кадров. Это не 900 отдельных запросов к генератору изображений: большую часть работы между исходным рисунком и готовым кадром выполнял рендерер.</p>
+<p>Музыку и голос тоже не надо приписывать одной кнопке. По <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/">разбору Уиллисона</a>, музыку синтезировали через FluidSynth, речь — через Flite, а титры рисовал отдельный скрипт. В архиве есть уже сведённая дорожка: исходный ролик можно пересобрать без нового обращения к модели, если подготовить указанное в репозитории окружение. Это свойство конкретной сборки, а не гарантия, что ChatGPT выдаст такой же комплект в любом чате.</p>
+<figure><img src="/images/kak-gpt-63-astra-sobiraet-video-iz-kartinok/img2.png" alt="Шесть исходных изображений через рендерер превращаются в 900 кадров" loading="lazy"><figcaption><em>Шесть исходников и 900 кадров — разные этапы одного ролика, а не две цифры про число генераций.</em></figcaption></figure>
+<p><em>Шесть исходников и 900 кадров — разные этапы одного ролика, а не две цифры про число генераций.</em></p>
+<h2>Что попросить вместе с первым MP4</h2>
+<p>И тогда вопрос: что останется у тебя после закрытия чата? Если мне нужен черновик ролика для продукта, я бы для начала взял одну сцену: иконка едет к кнопке, а на остановке звучит щелчок. Фон, иконку и звук попросил бы вернуть отдельными файлами. Вместе с MP4 — исходный проект или скрипт рендера, команду сборки и место, где задаётся время щелчка. Такой запрос определяет не внешний вид ролика, а то, сможешь ли ты поменять его без повторной генерации иллюстраций.</p>
+<p>Первую версию я бы принимал через маленькую правку. Сдвинь щелчок на полсекунды, пересобери ролик в копии проекта и сравни оба экспорта: картинка и её длительность остались на месте, звук переехал? Если параметр поменялся только в тексте ответа, а MP4 тот же, к редактируемому проекту ты ещё не пришёл. И наоборот: если тебе нужен один набросок на созвон, тащить компилятор ради десяти секунд анимации незачем.</p>
+<h2>Где этот подход начинает мешать</h2>
+<p>Я бы использовал такую сборку для схем, простых сцен и роликов, где клиент наверняка попросит передвинуть подпись или заменить звук. Для движения живого персонажа проверял бы весь фрагмент, а не первый кадр. В другом опыте Уиллисона Astra собрала сцену с попугаем в Blender: перья в стартовом кадре выглядели убедительно, но при воспроизведении движение головы плохо стыковалось с телом, а части модели за пределами ракурса оказались недоделаны. Для одного плана это может сойти, для второго ракурса — уже нет.</p>
+<p>Если ты отдаёшь ролики на правки, что чаще приходится менять после первого показа — движение, звук или сам рисунок?</p>
+    </article>
+  </div>
+</body>
+</html>
