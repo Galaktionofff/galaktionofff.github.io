@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Почему нейросеть с настоящими ссылками отвечает мимо?</title>
+  <meta name="description" content="Три агента искали один и тот же лейбл — и нашли три разных названия с одинаково правдоподобными доказательствами.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Почему нейросеть с настоящими ссылками отвечает мимо?">
+  <meta property="og:description" content="Три агента искали один и тот же лейбл — и нашли три разных названия с одинаково правдоподобными доказательствами.">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/pochemu-neiroset-s-nastoyaschimi-ssylkami-otvechaet-mimo/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/pochemu-neiroset-s-nastoyaschimi-ssylkami-otvechaet-mimo/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/pochemu-neiroset-s-nastoyaschimi-ssylkami-otvechaet-mimo/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Почему нейросеть с настоящими ссылками отвечает мимо?</h1>
+      <div class="meta">16 декабря 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<p>Яндекс выложил в открытый доступ тест для поисковых агентов BrowseComp-RU: 321 вопрос, из которых 202 завязаны на российские источники. В статье команды есть пример, который стоит дороже всей таблицы результатов. На один вопрос про японский музыкальный лейбл три агента дали три разных ответа — и у каждого нашлись настоящие пластинки в подтверждение.</p>
+<p>Две версии из трёх выглядели убедительно: даты совпадали, релизы существовали, ссылки вели куда надо. Подвело у обеих одно и то же — ни одна модель не проверила факт, на котором держится весь ответ, то есть дату основания лейбла.</p>
+<figure><img src="/images/pochemu-neiroset-s-nastoyaschimi-ssylkami-otvechaet-mimo/img1.png" alt="Три карточки с названиями музыкальных лейблов рядом с виниловыми пластинками и лупой" loading="lazy"><figcaption><em>Три агента искали один и тот же лейбл — и нашли три разных названия с одинаково правдоподобными доказательствами.</em></figcaption></figure>
+<p><em>Три агента искали один и тот же лейбл — и нашли три разных названия с одинаково правдоподобными доказательствами.</em></p>
+<h2>Три агента — три разных ответа</h2>
+<p>Условие вопроса: японский исполнитель основал собственный лейбл в сентябре 2010 года, до этого выпускал музыку на другой фирме, а спустя пять лет после его первой записи там на дочернем лейбле той же фирмы вышел альбом другой группы. Назвать нужно сам лейбл.</p>
+<p>Gemini 3.8 Flash ответила «A stAtion» — лейбл певицы Аяки. Даты пластинок сошлись: сингл 2006-го и альбом группы androp 2011-го, разница ровно пять лет. Но у агентства певицы и её лейбла одно название, и модель их перепутала. По сообщению Oricon, в октябре 2011-го агентство только объявило, что Аяка откроет собственный лейбл.</p>
+<p>GPT-5.6 Luna назвала Buffalo Ranch группы Buffalo Daughter. Здесь тоже сошлись даты двух записей. Но в биографии самой группы указано: альбом на Buffalo Ranch вышел в июле 2010-го — за два месяца до сентября из условия. Лейбл уже выпускал пластинки до «даты основания».</p>
+<p>Верный ответ — L.M.N.O.P., лейбл группы GOOD4NOTHING. Его дала GPT-6 Astra в ChatGPT: обе подсказки сошлись, а месяц основания подтверждается в биографии группы на сайте Universal Music Japan. Важная оговорка: это один вопрос, а не рейтинг моделей — но механизм ошибки виден как на ладони.</p>
+<figure><img src="/images/pochemu-neiroset-s-nastoyaschimi-ssylkami-otvechaet-mimo/img2.png" alt="Календарь с двумя отметками — июль и сентябрь 2010 года — рядом с датой выпуска альбома" loading="lazy"><figcaption><em>Июльский релиз отсекает Buffalo Ranch: лейбл работал за два месяца до даты основания из вопроса.</em></figcaption></figure>
+<p><em>Июльский релиз отсекает Buffalo Ranch: лейбл работал за два месяца до даты основания из вопроса.</em></p>
+<h2>Что показал сам тест</h2>
+<p>Смотрите, как это выглядит на цифрах. На англоязычном оригинальном BrowseComp Gemini отвечала верно примерно на четыре вопроса из пяти. На задачах BrowseComp-RU с российским контекстом — примерно на один из четырёх: 24,8% против 38,7% на остальных вопросах. У ChatGPT Free + Search разрыв ещё заметнее — 9,9% против 25,2%.</p>
+<p>Вторая цифра показывает, что привычные рейтинги здесь не работают. На английском бенчмарке разрыв между GPT-5.6 Luna и Gemini 3.8 Flash — меньше одного процентного пункта. На русском — почти 45 пунктов. Вот вам вся разница между «хорошо ищет» и «хорошо ищет на русских источниках».</p>
+<p>И третья: у модели Яндекса при смене Google на свой поиск количество решённых задач с российским контекстом выросло на 48. У открытой Qwen4 — с 66 до 109. Инструмент поиска меняет результат не меньше, чем версия модели.</p>
+<h2>Как сократить проверку до одного факта</h2>
+<p>Мой вывод простой. Прежде чем перечитывать ответ, выпиши условие, которое может его исключить. В примере с музыкой это не «найди ещё один альбом группы», а «докажи, что именно этот лейбл основан в сентябре». Ещё одна ссылка на пластинку не добавляет ничего, если весь вопрос упирается в одну дату.</p>
+<p>Дальше — одна конкретная просьба вместо общего «перепроверь»: покажи цитату, где сказано, когда основан именно лейбл, отдельно пометь, что относится к агентству, а что к лейблу, а если точного месяца в источнике нет — так и напиши. Потом открой страницу сам и прочитай соседние строки. Цитата может быть настоящей и при этом относиться к другой организации.</p>
+<p>Тот же приём работает в рабочих задачах. Нейросеть нашла статью о выгрузке данных и говорит, что сервис подходит. Но подтверждение существования функции и подтверждение доступа на твоём тарифе — разные вещи. Мне хватило бы одной цитаты из актуальной справки, где рядом стоят название тарифа и условие выгрузки. Если нашёлся только анонс, в заметке честно останется: «функция есть, условия доступа не проверены».</p>
+<figure><img src="/images/pochemu-neiroset-s-nastoyaschimi-ssylkami-otvechaet-mimo/img3.png" alt="Страница справки, где в одной строке подсвечены название тарифа и условие выгрузки данных" loading="lazy"><figcaption><em>Одна строка из актуальной справки о тарифе стоит дороже трёх ссылок на анонсы.</em></figcaption></figure>
+<p><em>Одна строка из актуальной справки о тарифе стоит дороже трёх ссылок на анонсы.</em></p>
+<h2>Сухой остаток</h2>
+<p>Ссылки — это ещё не ответ. Агент может найти несколько верных фактов и склеить из них неверный вывод, и проверка «открываются ли ссылки» такой брак не ловит. Я бы потратил одну минуту на спорный факт вместо десяти минут чтения всех источников подряд.</p>
+<p>И честная оговорка: один вопрос — не приговор ни одной модели. Польза этого теста в другом. Он показывает, где ломается многостадийный поиск, и даёт шаблон проверки: один факт, одна цитата, один открытый источник.</p>
+<p>А у тебя была ситуация, когда ответ нейросети со ссылками выглядел убедительно — пока ты не открыл источник сам? Что там разошлось?</p>
+    </article>
+  </div>
+</body>
+</html>
