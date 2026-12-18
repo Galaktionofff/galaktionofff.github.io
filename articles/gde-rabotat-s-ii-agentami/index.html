@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Где работать с ИИ-агентами: терминал, IDE или дирижёр?</title>
+  <meta name="description" content="Предмет на столе сменился: не файл с кодом, а агент с задачей и статусом выполнения.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Где работать с ИИ-агентами: терминал, IDE или дирижёр?">
+  <meta property="og:description" content="Предмет на столе сменился: не файл с кодом, а агент с задачей и статусом выполнения.">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/gde-rabotat-s-ii-agentami/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/gde-rabotat-s-ii-agentami/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/gde-rabotat-s-ii-agentami/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Где работать с ИИ-агентами: терминал, IDE или дирижёр?</h1>
+      <div class="meta">18 декабря 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<p>Аббревиатура ADE — Agent Development Environment, среда для работы с агентами — за последний месяц полезла в каждый второй релиз. Автор свежего обзора канала ProdAdvice собрал десяток таких приложений, разложил их на четыре типа и выдал тир-лист. Суть сдвига одной фразой: главный предмет на рабочем столе сменился. Раньше это был файл с кодом, теперь — агент с задачей, за которым ты присматриваешь.</p>
+<figure><img src="/images/gde-rabotat-s-ii-agentami/img1.png" alt="Рабочее место инженера превратилось в пульт диспетчера: вместо открытого файла кода — карточка агента с задачей, индикатором работы и кнопкой приёмки результата" loading="lazy"><figcaption><em>Предмет на столе сменился: не файл с кодом, а агент с задачей и статусом выполнения.</em></figcaption></figure>
+<p><em>Предмет на столе сменился: не файл с кодом, а агент с задачей и статусом выполнения.</em></p>
+<h2>Почему привычный редактор перестал быть рабочим местом</h2>
+<p>Казалось бы, чем плох старый редактор: агент и так подсказывает внутри. Но логика перевернулась. Не ты пишешь код, а агенты его делают, а ты раздаёшь задачи и проверяешь результат. Автор обзора цитирует Андрея Карпаты: базовая единица теперь не один файл, а один агент — и это готовое техзадание на новый класс приложений. Среда, где работаешь ты, а модель подсказывает, и среда, где работают агенты, а рулишь ты, — это разные инструменты, даже если выглядит похоже.</p>
+<p>Всё разнообразие рынка свелось к четырём типам. Первый — родные приложения вендоров: Claude Code, Codex, Antigravity, Hermes, где агент едет в комплекте с подпиской самой компании. Второй — терминалы-пульты: Herdr, Rex, Warp. Обычное чёрное окно, которое понимает, какой агент внутри и чем он занят. Третий — GUI-дирижёры вроде Orca, BB и T3 Code: приносишь свои подписки и запускаешь чужих агентов в одной общей оболочке. Четвёртый — доска задач: агенту выдают тикет, как коллеге в трекере, и он сам приходит с отчётом.</p>
+<h2>Кого обзор отправил на вершину тир-листа</h2>
+<p>И тут самое интересное: высшую оценку S получили два неожиданных героя. BB автор обзора называет средой, которая достраивает сама себя, — плагины, внешняя память, гибкие сессии, но живёт она только на Mac. Второй — Herdr: структурная единица тут окно терминала, агенты живут в фоновом сервисе и переживают закрытие окна, а внешний вид меняется маленькими скриптами. Сделано прямо по-человечески: бесплатный, лёгкий, кастомизируется без переписывания ядра.</p>
+<p>Orca и T3 Code получили A. В Orca базовая единица — git worktree: каждому запуску агента достаётся своя копия проекта, и правки не наступают друг другу на пятки. По данным обзора, у проекта 187 тысяч звёзд на GitHub — рынок уже проголосовал ногами. Родные приложения оценены ниже: Codex на B, Claude Code на C. Главная претензия к обоим одна — замыкание на одного провайдера: вся твоя работа живёт внутри чужой подписки, и уйти с ней некуда.</p>
+<figure><img src="/images/gde-rabotat-s-ii-agentami/img2.png" alt="Четыре белых модуля-среды в один ряд: закрытое приложение с подпиской, тёмный терминал, оболочка с несколькими окнами агентов и доска задач с карточками — надпись «4 типа» над ними" loading="lazy"><figcaption><em>Весь рынок рабочих мест для агентов уложился в четыре типа: от приложения с подпиской до доски задач.</em></figcaption></figure>
+<p><em>Весь рынок рабочих мест для агентов уложился в четыре типа: от приложения с подпиской до доски задач.</em></p>
+<h2>Как выбрать под свою работу</h2>
+<p>Кому полезна эта штука и в каком порядке пробовать. Работаешь с одной подпиской — оставайся в родном приложении, дирижёр ничего не добавит. Держишь несколько подписок и запускаешь агентов пачками — смотри на Orca, BB или T3 Code: там параллельные сессии и ворктри встроены в саму логику приложения. Привык к терминалу — твой путь Herdr или Rex, без обвеса в виде окошек чата. Доска задач пока на любителя: автор обзора дал ей C, потому что к субагенту не подойти напрямую, а контроля мало — отправил задачу и ждёшь.</p>
+<p>Я работаю в связке Hermes и Antigravity, и вывод обзора совпадает с моим опытом: среда — это не чат, а способ держать несколько параллельных агентов так, чтобы они не сносили работу друг друга. Чем больше подписок и запусков, тем больше смысла в дирижёре. Меньше — не усложняй, родного приложения хватит.</p>
+<figure><img src="/images/gde-rabotat-s-ii-agentami/img3.png" alt="Сравнительная таблица-подиум: два места наверху с отметкой S, ниже два места с A, ещё ниже одно место с C — и подпись «выбор зависит от числа параллельных агентов»" loading="lazy"><figcaption><em>На вершине тир-листа из обзора — BB и Herdr, следом Orca и T3 Code, родные приложения ниже.</em></figcaption></figure>
+<p><em>На вершине тир-листа из обзора — BB и Herdr, следом Orca и T3 Code, родные приложения ниже.</em></p>
+<p>Держать в голове одну мысль: выбираешь не самое модное приложение, а место, где удобно жить твоим параллельным агентам. Осталось оно, правда, с открытым вопросом внутри — доски задач мне пока кажутся красивой абстракцией, которая прячет от тебя самого агента. Возможно, через полгода я ошибусь.</p>
+<p>А ты где работаешь с агентами: сидишь в родном приложении, живёшь в терминале или уже пересел в дирижёр? Напиши в комментариях, сколько агентов у тебя запускается одновременно.</p>
+    </article>
+  </div>
+</body>
+</html>
