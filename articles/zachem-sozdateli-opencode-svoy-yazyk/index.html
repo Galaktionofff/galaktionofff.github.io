@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Зачем создателям OpenCode свой язык программирования?</title>
+  <meta name="description" content="Blood начинается не с синтаксиса, а с петли «правка — быстрая проверка».">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Зачем создателям OpenCode свой язык программирования?">
+  <meta property="og:description" content="Blood начинается не с синтаксиса, а с петли «правка — быстрая проверка».">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/zachem-sozdateli-opencode-svoy-yazyk/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/zachem-sozdateli-opencode-svoy-yazyk/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/zachem-sozdateli-opencode-svoy-yazyk/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Зачем создателям OpenCode свой язык программирования?</h1>
+      <div class="meta">26 декабря 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<p>На сайте нового языка Blood официальный замер обещает 2,37-кратный выигрыш у ripgrep на логе в 50 МБ: 36,3 мс против 86,2 мс. Через два дня независимый обозреватель поставил сборку 0.0.22 на обычную машину и на логе того же объёма получил 53 мс против 28 мс — уже в пользу ripgrep. Цифры честные, и в разнице между ними спрятан смысл того, зачем команде OpenCode понадобился свой язык.</p>
+<p>Anomaly, компания за агентом OpenCode, открыла репозиторий Blood 12 декабря, а 22-го выложила первую сборку; за три дня вышло четыре версии, к 25 декабря — уже 0.0.23. Лицензия MIT, компилятор написан на самом Blood и собирает нативный код и WebAssembly.</p>
+<figure><img src="/images/zachem-sozdateli-opencode-svoy-yazyk/img1.png" alt="Круглая белая платформа в центре пустой сцены под эмблему, вокруг белые модули кода и стрелка проверки" loading="lazy"><figcaption><em>Blood начинается не с синтаксиса, а с петли «правка — быстрая проверка».</em></figcaption></figure>
+<p><em>Blood начинается не с синтаксиса, а с петли «правка — быстрая проверка».</em></p>
+<h2>Что в языке сделали иначе</h2>
+<p>Системные языки проектировали под человека. С агентом узкое место — не генерация, а проверка: модель выдаёт варианты быстро, и компилятор должен мгновенно показать, что сломалось. Под это в Blood три решения.</p>
+<p>Память: ни сборщика мусора, ни аннотаций времени жизни — владение компилятор проверяет сам. Функция <code>longer(x: str, y: str) -&gt; view str</code> возвращает заимствованный срез, и <code>view</code> не может пережить строку, из которой взят.</p>
+<p>Эффекты в сигнатуре: функция объявляет сервисы (<code>needs { std.sys.Fs }</code>) и возможные ошибки (<code>fails { std.sys.IoError }</code>). В тесте блок <code>provide</code> подменяет файловую систему на файловую систему в памяти — компилятор разрешает вызовы на этапе сборки.</p>
+<p>Инкрементальная проверка: <code>blood check</code> переиспользует прошлые результаты, <code>blood test</code> пропускает тесты, которые не могли измениться. В README заявлено: правка одной строки в функции компилятора на базе в 3,6 млн строк — около 0,2 секунды. На учебном проекте независимый обозреватель получил 330 мс на первую проверку, 53 мс на вторую и 88 мс после правки строки, тесты — 1,1 с и 56 мс из кэша.</p>
+<p>Вся обвязка — одна команда <code>blood</code>: сборка, проверка, тесты, бенчмарки, пакеты, языковой сервер; рядом библиотеки — SQLite на самом Blood, PostgreSQL, HTTP, окна на GPU. В репозитории даже есть готовый файл-инструкция для кодинг-агентов.</p>
+<h2>Тесты, которые сжимают ошибку до одной строки</h2>
+<p>Самая практичная часть — проверка свойств: тест перебирает случайные входы, а на падении сжимает пример до минимального. В примере из README свойство пагинации падает на 535 строках, сжимается до одной и печатает команду для повтора. Вторая вещь — model checking: на демо со шлюзом-воздушным замком проверка перебирает достижимые состояния и сообщает, что «обе двери открыты на четвёртом шаге».</p>
+<p>Для агента это другой тип обратной связи: сигнатура говорит, куда функция ходит, тест — какой мир ей подставлен, минимальный пример — что сломалось. Когда я гоняю агентов в Hermes и Antigravity по правкам кода, время уходит не на генерацию, а на выяснение, какая из пяти попыток её сломала. Язык, который сокращает этот круг, интересен мне раньше его бенчмарков.</p>
+<figure><img src="/images/zachem-sozdateli-opencode-svoy-yazyk/img2.png" alt="Белая карточка с галочкой и воронка, сжимающая число 535 до 1, рядом белый модуль компилятора" loading="lazy"><figcaption><em>Провалившийся тест сам сжимает вход до одной строки и печатает команду для повтора.</em></figcaption></figure>
+<p><em>Провалившийся тест сам сжимает вход до одной строки и печатает команду для повтора.</em></p>
+<h2>Где обещание «быстрее ripgrep» ломается</h2>
+<p>Утилита bgrep написана на Blood, и на официальном сайте она в 2,37 раза быстрее ripgrep 14: 36,3 мс против 86,2 мс на логе в 50 МБ. Независимый обозреватель прогнал ту же пару на Blood 0.0.22 под Ubuntu 24.04 и измерил запуск: bgrep стартует 37 мс, ripgrep — 1 мс. На файле в 50 МБ старт решил исход: 53 мс против 28 мс в пользу ripgrep. На логе в 472 МБ решает уже сканирование, и bgrep выигрывает вдвое: 106 мс против 209 мс.</p>
+<p>В репозитории бенчмарков авторы сами перечисляют проигрыши, а часть ранних замеров помечают как исследовательские из-за шума облачных машин. Сборка после небольшой правки в их же замерах — 9,5 с против 0,7 с у Rust: быстрая здесь проверка, а не сборка. Так что 2,37 раза я читаю узко — ускорился конкретный поиск на конкретной задаче, а не «язык быстрее ripgrep» и тем более не «замена Rust».</p>
+<figure><img src="/images/zachem-sozdateli-opencode-svoy-yazyk/img3.png" alt="Две пары столбцов на одной шкале: лог 50 МБ — 36,3 против 86,2 мс на сайте и 53 против 28 мс в независимом тесте; лог 472 МБ — 106 против 209 мс" loading="lazy"><figcaption><em>На 50 МБ всё решает медленный старт bgrep, на 472 МБ сканирование выводит его вперёд вдвое.</em></figcaption></figure>
+<p><em>На 50 МБ всё решает медленный старт bgrep, на 472 МБ сканирование выводит его вперёд вдвое.</em></p>
+<h2>Что это пока и что я бы с этим делал</h2>
+<p>Статус авторы называют прямо: ранняя пре-альфа, ломающие изменения в каждой сборке, у проверки владения известные пробелы, криптография и TLS не проходили аудита — README велит не использовать их в продакшене. Внешние пул-реквесты не принимают, открытых issue к 24 декабря было 1 284. Сам OpenCode на Blood пока не переписан; по словам автора, цель — перевести большую часть софта Anomaly на новый язык за полгода.</p>
+<p>Меня зацепило не очередное обещание «нового Rust», а место, куда авторы приложили силы: кэш проверки, эффекты в сигнатуре, сжимающиеся тесты. Это ставка на то, что с агентами дорогая не строчка кода, а цикл «предложил — проверил — понял, где сломалось». Для рабочего проекта я бы Blood пока не брал: ни стабильности, ни аудита, ни совместимости. А как полигон для консольных утилит и экспериментов с генерацией кода — почему бы и нет.</p>
+<p>А что сильнее тормозит вашу работу с агентами: написать код или проверить чужую правку? Напишите в комментариях, где цикл правок буксует чаще всего.</p>
+    </article>
+  </div>
+</body>
+</html>
