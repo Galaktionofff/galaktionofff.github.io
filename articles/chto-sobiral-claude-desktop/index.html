@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Какие данные о компьютере собирал Claude Desktop и как проверить свою версию?</title>
+  <meta name="description" content="В справке Anthropic есть ещё одна деталь для тех, кто уже полез проверять папку приложения. Даже если вы нашли там файл Umber Finch, это не значит, что с вашего компьютера отправили отчёт.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Какие данные о компьютере собирал Claude Desktop и как проверить свою версию?">
+  <meta property="og:description" content="В справке Anthropic есть ещё одна деталь для тех, кто уже полез проверять папку приложения. Даже если вы нашли там файл Umber Finch, это не значит, что с вашего компьютера отправили отчёт.">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/chto-sobiral-claude-desktop/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/chto-sobiral-claude-desktop/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/chto-sobiral-claude-desktop/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Какие данные о компьютере собирал Claude Desktop и как проверить свою версию?</h1>
+      <div class="meta">31 декабря 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<p>На одном рабочем ноутбуке можно было попасть под декабрьскую проверку Claude и остаться за её пределами. Всё зависело в том числе от того, под какой учётной записью вы открыли приложение. Корпоративный тариф Team в тест не попал, а личный Pro на той же машине мог попасть.</p>
+<p>В справке Anthropic есть ещё одна деталь для тех, кто уже полез проверять папку приложения. Даже если вы нашли там файл Umber Finch, это не значит, что с вашего компьютера отправили отчёт.</p>
+<figure><img src="/images/chto-sobiral-claude-desktop/img1.png" alt="Проверка устройства в Claude Desktop" loading="lazy"><figcaption><em>Файл появлялся, когда приложение запрашивало у сервера разрешение на проверку, ещё до сбора сведений.</em></figcaption></figure>
+<p><em>Файл появлялся, когда приложение запрашивало у сервера разрешение на проверку, ещё до сбора сведений.</em></p>
+<h2>Зачем приложению для чата знать про антивирус</h2>
+<p>По словам Anthropic, компания столкнулась с массовой регистрацией поддельных аккаунтов. Доступ к ним перепродавали, в том числе людям, которых сервис уже заблокировал. Чтобы выявлять такие учётные записи, компания решила присмотреться к компьютерам, с которых в них заходят.</p>
+<p>Представьте, что за день зарегистрировались десятки новых пользователей. Адреса почты разные, а в отчётах раз за разом встречается один и тот же идентификатор устройства. Появляется повод проверить, кто стоит за регистрациями. Хотя за общим компьютером в учебном классе тоже могут сидеть разные люди. Это пример того, чем полезен такой признак и где он подводит. Как именно компания принимала решение по каждому аккаунту, она в справке не раскрывает.</p>
+<p>С 15 по 27 декабря 2026 года тест охватил <strong>меньше 10% аккаунтов Free, Pro, Max и Ultra</strong>, с которых пользовались Claude Desktop. Помимо Team, за рамками остались Enterprise, аккаунты API и Claude Code в терминале.</p>
+<h2>Что попадало в отчёт</h2>
+<p>Список зависел от устройства. В нём могли оказаться модель диска, сведения о процессоре, видеокарте и памяти, версия системы, состояние антивируса и шифрования диска. Проверка также отмечала, используется ли VPN или прокси, управляет ли компьютером работодатель и есть ли на нём программы для маскировки устройства.</p>
+<p>Серийные номера оборудования и идентификатор компьютера перед отправкой превращали в хеши. Так в отчёте вместо самого номера появляется вычисленная по нему строка. Если один и тот же номер обработать одним и тем же способом, строки можно сопоставить, даже не зная исходного номера.</p>
+<p>Anthropic признала, что код позволял получить больше сведений, чем требовалось для теста. По заявлению компании, сама проверка не читала переписку, документы и то, что вы печатали, и не могла управлять компьютером.</p>
+<h2>Как понять, нужно ли обновляться</h2>
+<p>Проверку уже отключили для всех. Обновление убирает с компьютера оставшийся неактивный код. Удалением полученных отчётов занимается сама Anthropic. Компания пишет, что процесс идёт, и оговаривает исключения, когда закон требует сохранить данные. Отдельная заявка от пользователя для этого не нужна.</p>
+<figure><img src="/images/chto-sobiral-claude-desktop/img2.png" alt="Версии Claude Desktop с удалённым кодом по каналам обновлений" loading="lazy"><figcaption><em>В каждой строке своя ветка приложения. Сравнивайте номер установленной версии только со строкой своего канала.</em></figcaption></figure>
+<p><em>В каждой строке своя ветка приложения. Сравнивайте номер установленной версии только со строкой своего канала.</em></p>
+<p>По умолчанию Claude Desktop получает стабильные обновления. В этой ветке, <strong>stable</strong>, код убрали в версии <strong>20.3155.2</strong>. Для канала latest ориентир другой: 20.9373.0 или новее. Для staggered, куда обновления приходят с задержкой, подойдёт 19.39161.8 или новее.</p>
+<p>На Mac и в Windows откройте <strong>About Claude</strong> и запишите номер версии. Если рядом есть пометка latest, сверяйтесь со второй строкой. Канал можно посмотреть в настройках приложения: Settings → Desktop app → Release channel. Если администратор подтвердил, что у вас staggered и стоит 19.39161.8, переходить на ветку с номером 20 ради этой правки не нужно.</p>
+<p>Чтобы проверить обновления сразу, закройте настройки и выберите Check for Updates. На Mac этот пункт в меню Claude, в Windows — в меню Help.</p>
+<p>Обычно приложение обновляется само. В Linux, если вы ставили Claude через apt, получите обновление через этот же менеджер пакетов. Если версии на рабочем компьютере выбирает ИТ-отдел, попросите коллег сверить канал и номер сборки. Так вы узнаете, остался ли код на машине. Установить по сегодняшней версии, отправляла ли она отчёт в декабре, уже не получится.</p>
+<p>Какие сведения о компьютере вы готовы предоставить сервису для борьбы с поддельными аккаунтами, а на что он должен отдельно спросить разрешения?</p>
+    </article>
+  </div>
+</body>
+</html>
