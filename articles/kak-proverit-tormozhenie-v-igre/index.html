@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Как объяснить ИИ, где должна остановиться машина в вашей игре?</title>
+  <meta name="description" content="На одном экране машинка встаёт точно у края платформы. На другом с той же скорости улетает в пропасть. А если показать ИИ запись удачного заезда, он вполне может оставить тормоза как есть.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Как объяснить ИИ, где должна остановиться машина в вашей игре?">
+  <meta property="og:description" content="На одном экране машинка встаёт точно у края платформы. На другом с той же скорости улетает в пропасть. А если показать ИИ запись удачного заезда, он вполне может оставить тормоза как есть.">
+  <meta property="og:url" content="https://galaktionofff.github.io/articles/kak-proverit-tormozhenie-v-igre/">
+  <meta property="og:image" content="https://galaktionofff.github.io/images/kak-proverit-tormozhenie-v-igre/img1.png">
+  <link rel="canonical" href="https://galaktionofff.github.io/articles/kak-proverit-tormozhenie-v-igre/">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <style>
+    :root {
+      --background: #101418;
+      --bg: #101418;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --link: #5ea3ff;
+      --border: #222a35;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-back {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .nav-back a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .nav-back a:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+    article p {
+      font-size: 1.05rem;
+      margin-bottom: 1.35rem;
+      color: var(--text);
+    }
+    article h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    article ol, article ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    article li {
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+    article a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-back">
+      <a href="../../">← Циничные строители</a>
+    </div>
+
+    <header>
+      <h1>Как объяснить ИИ, где должна остановиться машина в вашей игре?</h1>
+      <div class="meta">31 декабря 2026 · 4 мин чтения</div>
+    </header>
+
+    <article>
+<p>На одном экране машинка встаёт точно у края платформы. На другом с той же скорости улетает в пропасть. А если показать ИИ запись удачного заезда, он вполне может оставить тормоза как есть.</p>
+<p>Я собрал учебный пример на Python. На 60 кадрах в секунду две версии тормозов дали один и тот же результат. Чтобы увидеть разницу, мне даже не пришлось рисовать машину.</p>
+<figure><img src="/images/kak-proverit-tormozhenie-v-igre/img1.png" alt="Машинка у края белой платформы" loading="lazy"><figcaption><em>Для проверки хватит прямого участка и черты, у которой пора жать на тормоз.</em></figcaption></figure>
+<p><em>Для проверки хватит прямого участка и черты, у которой пора жать на тормоз.</em></p>
+<h2>Что сказать вместо «сделай управление поприятнее»</h2>
+<p>У автора канала Honey Montana я подсмотрел забавный пример из работы стримера xQc над игрой. Мышь бежит по головке сыра, та катится. Чтобы затормозить, мышь должна развернуться и побежать в другую сторону.</p>
+<p>Мне нравится, что тут сразу хочется взять в руки геймпад. А если я продолжу бежать, когда сыр остановится, он покатится назад? Как раз такие мелочи я бы оговорил с ИИ до того, как он полезет править код.</p>
+<p>Возьмём задачу попроще. Вы делаете браузерную игру про доставку посылок. Фургон подъезжает к парому, у причала нарисована белая черта. Игрок нажимает тормоз на черте и должен успеть остановиться до воды. Сдавать назад этой же кнопкой нельзя.</p>
+<p>Вот запрос, с которого я бы начал:</p>
+<p>«Сделай отдельный тестовый заезд. В момент нажатия на тормоз передний бампер на белой черте, скорость 300 пикселей в секунду. До воды 80 пикселей. За полсекунды равномерно снизь скорость до нуля. Пока держу тормоз, фургон стоит. Выведи время до остановки и путь бампера от черты. Камеру и разгон не меняй».</p>
+<p>Почему именно бампер? Если код следит за центром машины, а игрок смотрит на нос, можно получить идеальный отчёт и полфургона за краем причала.</p>
+<h2>Как я отправил фургон в воду</h2>
+<p>В первой версии я на каждом кадре вычитал из скорости 10 пикселей в секунду. Чтобы погасить все 300, понадобилось 30 кадров. На экране с частотой отрисовки 60 кадров в секунду это как раз полсекунды. Можно закрывать задачу?</p>
+<p>Я подставил в расчёт ещё две частоты. Время одного кадра считал постоянным внутри каждого заезда. Путь за кадр получал так: брал среднюю скорость между началом и концом кадра и умножал на его длительность.</p>
+<p>При 30 кадрах в секунду торможение заняло целую секунду. Фургону понадобилось бы 150 пикселей дороги, а причал закончился на отметке 80. При 120 кадрах в секунду машина встала за четверть секунды, проехав всего 37,5 пикселя.</p>
+<figure><img src="/images/kak-proverit-tormozhenie-v-igre/img2.png" alt="Путь до остановки при двух способах расчёта" loading="lazy"><figcaption><em>На средней строке подвоха не видно. Я бы оставил в проверке хотя бы одну из крайних.</em></figcaption></figure>
+<p><em>На средней строке подвоха не видно. Я бы оставил в проверке хотя бы одну из крайних.</em></p>
+<p>Во второй версии я разделил начальную скорость на время торможения и получил замедление 600 пикселей в секунду за секунду. Теперь на каждом шаге я умножал 600 на длительность кадра в секундах. На длинном кадре скорость падала на 20 пикселей в секунду, на коротком — на 5. Во всех трёх заездах вышло по 75 пикселей с округлением. До края осталось пять.</p>
+<h2>Что проверить в самой игре</h2>
+<p>Мой расчёт проверяет формулу. В браузере кадры могут идти неровно. В справке MDN для браузерной функции requestAnimationFrame как раз советуют учитывать время между вызовами. Если в игре физика уже живёт по собственным часам, сначала попросите ИИ показать, где обновляется скорость. Привязывать её ещё и к отрисовке незачем.</p>
+<p>Я бы добавил на экран две риски: одну в месте, где игра приняла нажатие, вторую там, где встал бампер. Если между ними положенные 75 пикселей, а первая риска уже за белой чертой, оставьте тормоза в покое. Сначала выясните, когда игрок нажал кнопку и на каком шаге игра это заметила.</p>
+<p>И подержите кнопку ещё секунду. Будет обидно с ювелирной точностью припарковаться у парома и уехать задом в очередь.</p>
+<p>А какое движение в своей игре вы бы первым делом показали ИИ в замедленной записи и что попросили бы измерить?</p>
+    </article>
+  </div>
+</body>
+</html>
